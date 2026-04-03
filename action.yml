@@ -12,9 +12,16 @@ inputs:
   namespace-id:
     description: 'Namespace ID for storing assertions'
     required: true
+  action:
+    description: 'Action to perform — store or query'
+    required: false
+    default: 'store'
   content:
     description: 'Content to ingest and verify (e.g., commit message, PR description, test results)'
-    required: true
+    required: false
+  query:
+    description: 'Query text for search action'
+    required: false
   source-type:
     description: 'Source type identifier'
     required: false

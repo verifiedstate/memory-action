@@ -1,0 +1,14 @@
+name: Store Architecture Decisions
+on:
+  pull_request:
+    types: [opened, merged]
+jobs:
+  memory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: verifiedstate/memory-action@v1
+        with:
+          api-key: ${{ secrets.VERIFIEDSTATE_API_KEY }}
+          namespace-id: ${{ secrets.VERIFIEDSTATE_NAMESPACE_ID }}
+          action: store
+          content: "PR merged - ${{ github.event.pull_request.title }}"
