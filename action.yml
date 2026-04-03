@@ -1,0 +1,43 @@
+name: 'VerifiedState Memory Action'
+description: 'Capture decision traces from your CI/CD pipeline. Every assertion gets a cryptographic receipt.'
+author: 'VerifiedState'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  api-key:
+    description: 'VerifiedState API key'
+    required: true
+  namespace-id:
+    description: 'Namespace ID for storing assertions'
+    required: true
+  content:
+    description: 'Content to ingest and verify (e.g., commit message, PR description, test results)'
+    required: true
+  source-type:
+    description: 'Source type identifier'
+    required: false
+    default: 'github_action'
+  verify:
+    description: 'Whether to run verification after extraction'
+    required: false
+    default: 'true'
+  base-url:
+    description: 'VerifiedState API base URL'
+    required: false
+    default: 'https://api.verifiedstate.ai'
+
+outputs:
+  artifact-id:
+    description: 'ID of the created artifact'
+  assertion-ids:
+    description: 'Comma-separated list of extracted assertion IDs'
+  receipt-ids:
+    description: 'Comma-separated list of verification receipt IDs'
+  verified-count:
+    description: 'Number of assertions that passed verification'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
